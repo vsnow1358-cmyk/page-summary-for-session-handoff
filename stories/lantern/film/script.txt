@@ -1,0 +1,47 @@
+SUZU: In my town, when your lantern goes out, you die. Mine went out ten years ago. Tonight, I'm here to ask why.
+PAUSE: 0.5
+GENZO: The dead don't climb stairs.
+PAUSE: 0.3
+SUZU: Who blew out my light?!
+PAUSE: 0.6
+GENZO: I did. And I should have finished it.
+PAUSE: 6.5
+GENZO: Too slow, little ghost.
+PAUSE: 4.6
+SUZU: Yours is out too.
+PAUSE: 0.7
+GENZO: Since before you were born.
+PAUSE: 2.3
+SUZU: Then the lanterns don't keep us alive.
+PAUSE: 0.6
+GENZO: No. They keep us here. So it can find us.
+PAUSE: 0.7
+SUZU: When I was six, someone crept into my room, crying, and blew out my light. He wasn't killing me. He was hiding me.
+PAUSE: 0.8
+SUZU: You said you should have finished it.
+PAUSE: 0.3
+GENZO: Finished them all. But I was afraid.
+PAUSE: 1.7
+GENZO: It knows.
+PAUSE: 5.8
+GENZO: Cut the rope! Go!
+PAUSE: 0.5
+SUZU: If I'm wrong, they all die.
+PAUSE: 0.3
+GENZO: You've been dead ten years. How does it feel?
+PAUSE: 0.4
+SUZU: Like breathing.
+PAUSE: 3.9
+SUZU: Ten thousand lanterns went out.
+PAUSE: 0.3
+CHILD: I'm still here?
+PAUSE: 0.3
+SUZU: Nobody died.
+PAUSE: 2.4
+SUZU: Genzo. Whose lantern was that?
+PAUSE: 0.8
+GENZO: Its own.
+PAUSE: 0.7
+SUZU: And when your lantern goes out...
+PAUSE: 0.5
+GENZO: You're free.

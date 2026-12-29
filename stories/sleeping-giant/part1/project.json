@@ -1,0 +1,25 @@
+{
+ "title": "We Live on a Sleeping Giant, part 1",
+ "wpm": 255,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "tail": 0.5,
+ "voices": {
+  "NARRATOR": "TX3LPaxmHKxFdv7VOQHJ",
+  "MAYOR": "onwK4e9ZLuTAKqWW03F9",
+  "GRAN": "pFZP5JQG7iQjIQuC4Bku",
+  "GIANT": "nPczCjzI2devNBz1zQrb",
+  "KNOCKER": "EXAVITQu4vr4xnSDxMaL",
+  "BEA": "cgSgspJ2msm6clMCkdW9"
+ },
+ "captionColors": {
+  "NARRATOR": "FFFFFF",
+  "MAYOR": "C79BFF",
+  "GRAN": "FF9EC4",
+  "GIANT": "FFB050",
+  "KNOCKER": "FF6A5C",
+  "BEA": "8CE86A"
+ },
+ "music": "dark"
+}

@@ -1,0 +1,25 @@
+{
+ "title": "My Lantern Went Out Ten Years Ago",
+ "wpm": 170,
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "tail": 2.6,
+ "voices": {
+  "SUZU": "WtA85syCrJwasGeHGH2p",
+  "GENZO": "OLapzOL4GdEnp4VnFKYr",
+  "CHILD": "Nggzl2QAXh3OijoXD116"
+ },
+ "captionColors": {
+  "SUZU": "FFFFFF",
+  "GENZO": "FFB25A",
+  "CHILD": "9FE0FF"
+ },
+ "music": "dark",
+ "rain": [
+  [
+   0,
+   31.6
+  ]
+ ]
+}

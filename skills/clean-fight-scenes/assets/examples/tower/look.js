@@ -1,0 +1,13 @@
+import {start} from './core.js';import * as K from './kit.js';import {fightShot} from './fight.js';const C=K.C;
+const F=(i,b)=>fightShot(i,b),sp=(f,l,o={})=>[[0,'spot',{from:f,to:f,look:l,...o}]],far=()=>{const p=K.pim();p.g.visible=false;return p},UP={aM:[.35,-.75,.6],bM:[0,1,.05]};
+F(0,S=>{const st=S(...C.film('moon'));K.sea(st);const p=K.pim();st.add(p);return{st,a:K.nia(),b:K.frost(),wa:K.hook(),wb:K.anchor(),xa:-2.2,xb:2.4,faceA:.3,faceB:-.3,update:t=>K.kid(p,t,-5,0,.3),A:[[0,'stand']],B:[[0,'stand',UP]],cams:sp([0,2.6,15],[0,4.6,0])}});
+F(1,S=>{const st=S(...C.film('moon'));K.sea(st);return{st,a:K.nia(),b:far(),wa:K.hook(),xa:0,xb:40,faceA:.25,A:[[0,'stand']],B:[[0,'stand',{x:60}]],cams:sp([0,4.5,4.6],[0,4.35,0])}});
+F(2,S=>{const st=S(...C.film('moon'));K.sea(st);return{st,a:K.frost(),b:far(),wa:K.anchor(),xa:0,xb:40,faceA:-.2,fa:'angry',A:[[0,'stand',UP]],B:[[0,'stand',{x:60}]],cams:sp([-1,5,8.2],[.3,5.8,0])}});
+F(3,S=>{const st=S(...C.film('moon'));K.sea(st);const p=K.pim();st.add(p);return{st,a:far(),b:far(),xa:50,xb:60,update:t=>K.kid(p,t,0,0,.25),A:[[0,'stand',{x:50}]],B:[[0,'stand',{x:60}]],cams:sp([0,2.6,6],[0,2.3,0])}});
+F(4,S=>{const st=S(...C.film('moon'));K.sea(st);return{st,a:K.nia(),b:K.frost(),wa:K.hook(),wb:K.anchor(),xa:-2.2,xb:2.4,faceA:3.4,faceB:2.9,A:[[0,'stand']],B:[[0,'stand',UP]],cams:sp([0,2.6,15],[0,4.6,0])}});
+F(5,S=>{const st=S(...C.film('fire'));K.library(st);return{st,a:K.keeper(),b:far(),xa:0,xb:40,A:[[0,'stand']],B:[[0,'stand',{x:60}]],cams:sp([0,2,12],[0,6.5,0])}});
+F(6,S=>{const st=S(...C.film('moon'));K.grove(st);return{st,a:K.beast(),b:far(),xa:0,xb:40,A:[[0,'stand']],B:[[0,'stand',{x:60}]],cams:sp([0,2,14],[0,7.5,0])}});
+F(7,S=>{const st=S(...C.film('rain'));K.storm(st,{bolt:-.1});return{st,a:K.ringer(),b:far(),wa:K.bellHammer(),xa:0,xb:40,A:[[0,'stand',UP]],B:[[0,'stand',{x:60}]],cams:sp([0,2,13],[0,8,0])}});
+F(8,S=>{const st=S(...C.film('moon'));K.shaftIn(st);return{st,a:far(),b:far(),xa:50,xb:60,A:[[0,'stand',{x:50}]],B:[[0,'stand',{x:60}]],cams:sp([-9,3,6],[4,16,-2],{fov:70})}});
+F(9,S=>{const st=S(...C.film('moon'));K.bottom(st);st.light(0xffa050,60,-3,4,2,20);const p=K.pim();st.add(p);return{st,a:K.nia(),b:far(),xa:-2.6,xb:40,faceA:2.6,update:t=>K.kid(p,t,2.4,0,2.9),A:[[0,'stand']],B:[[0,'stand',{x:60}]],cams:sp([0,3.4,13],[0,5,0])}});
+start({end:10});

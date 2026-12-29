@@ -1,0 +1,11 @@
+import {start} from './core.js';import * as K from './kit.js';import {fightShot} from './fight.js';const C=K.C;
+const S0=(S,k='rain')=>S(...C.film(k));const up={aM:[.35,-.75,.6],bM:[0,1,.05]};
+fightShot(0,S=>{const st=S0(S);K.temple(st);return{st,a:K.suzu(),b:K.genzo(),wa:K.sword(),wb:K.staff(),xa:-1.9,xb:2.2,faceA:.35,faceB:-.3,A:[[0,'stand']],B:[[0,'stand',up]],cams:[[0,'spot',{from:[0,2.6,14],to:[0,2.6,14],look:[0,4.4,0]}]]}});
+fightShot(1,S=>{const st=S0(S);K.temple(st);return{st,a:K.suzu(),b:K.genzo(),wa:K.sword(),wb:K.staff(),xa:-1.9,xb:2.2,faceA:3.4,faceB:2.8,A:[[0,'stand']],B:[[0,'stand',up]],cams:[[0,'spot',{from:[0,2.6,14],to:[0,2.6,14],look:[0,4.4,0]}]]}});
+fightShot(2,S=>{const st=S0(S);K.temple(st);return{st,a:K.suzu(),b:K.genzo(),wa:K.sword(),wb:K.staff(),xa:0,xb:20,faceA:.3,A:[[0,'stand']],B:[[0,'stand',up]],cams:[[0,'spot',{from:[0,4.7,4.2],to:[0,4.7,4.2],look:[0,4.5,0]}]]}});
+fightShot(3,S=>{const st=S0(S);K.temple(st);return{st,a:K.genzo(),b:K.suzu(),wa:K.staff(),wb:K.sword(),xa:0,xb:20,faceA:-.2,A:[[0,'stand',up]],B:[[0,'stand']],cams:[[0,'spot',{from:[0,5.6,5.2],to:[0,5.6,5.2],look:[0,5.6,0]}]]}});
+fightShot(4,S=>{const st=S0(S,'moon');K.temple(st,{air:'moon',moon:{at:[24,120,-250],r:34}});return{st,a:K.guard(),b:K.guard(),wa:K.spear(),wb:K.spear(),A:[[0,'guard']],B:[[0,'stand']],cams:[[0,'duel']]}});
+fightShot(5,S=>{const st=S0(S,'moon');K.hallIn(st,{threads:{}});return{st,a:K.suzu(),b:K.genzo(),wa:K.sword(),wb:K.staff(),A:[[0,'stand']],B:[[0,'stand',up]],cams:[[0,'spot',{from:[0,1.8,17],to:[0,1.8,17],look:[0,7,0]}]]}});
+fightShot(6,S=>{const st=S(...C.film('moon',{fog:[0x0b1a36,60,460]}));K.roof(st,{threads:{}});return{st,a:K.suzu(),b:K.genzo(),wa:K.sword(),xa:0,xb:-40,faceA:1.2,A:[[0,'windHigh']],B:[[0,'stand']],cams:[[0,'spot',{from:[-3,9,25],to:[-3,9,25],look:[0,2.5,0]}]]}});
+fightShot(7,S=>{const st=S0(S,'moon');K.lane(st,{});return{st,a:K.suzu(),b:K.genzo(),A:[[0,'stand']],B:[[0,'stand']],cams:[[0,'spot',{from:[0,1.8,17],to:[0,1.8,17],look:[0,7,0]}]]}});
+start({end:8});

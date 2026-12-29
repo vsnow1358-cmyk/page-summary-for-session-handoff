@@ -1,0 +1,21 @@
+{
+ "title": "I Get Paid to Lose, part 2",
+ "wpm": 255,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "tail": 0.5,
+ "voices": {
+  "NARRATOR": "TX3LPaxmHKxFdv7VOQHJ",
+  "DAZZLE": "SOYHLrjzK2X1ezoPC6cr",
+  "PIP": "Nggzl2QAXh3OijoXD116",
+  "STATUE": "WzVKtqQpTUUQ2JNx8YxI"
+ },
+ "captionColors": {
+  "NARRATOR": "FFFFFF",
+  "DAZZLE": "FFD84A",
+  "PIP": "7CE8E0",
+  "STATUE": "FF8A3C"
+ },
+ "music": "dark"
+}

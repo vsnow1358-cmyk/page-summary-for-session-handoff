@@ -1,0 +1,21 @@
+{
+ "title": "My Sword Has My Name On It, part 1",
+ "wpm": 250,
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "tail": 0.7,
+ "voices": {
+  "NARRATOR": "TX3LPaxmHKxFdv7VOQHJ",
+  "TESS": "cgSgspJ2msm6clMCkdW9",
+  "KING": "IKne3meq5aSn9XLyUdCD",
+  "BRAM": "SOYHLrjzK2X1ezoPC6cr"
+ },
+ "captionColors": {
+  "NARRATOR": "FFFFFF",
+  "TESS": "7CE8E0",
+  "KING": "FFD84A",
+  "BRAM": "FF8A5C"
+ },
+ "music": "dark"
+}

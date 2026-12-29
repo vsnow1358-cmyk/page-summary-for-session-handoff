@@ -1,0 +1,9 @@
+import {shot,start,V} from './core.js';import * as K from './kit.js';
+const line=(L,mood='day')=>S=>{const st=S(mood);L.forEach((p,i)=>{p.at((i-(L.length-1)/2)*3.4,0,0);st.add(p)});st.path({from:[0,3.6,17],to:[0,3.6,16.8],look:[0,3.3,0],fov:52});return()=>{}};
+shot(0,line([K.rowan(),K.rowan({hood:0}),K.tess()]));shot(1,line([K.king(),K.king({crown:0,cape:0}).run_(.6),K.oldKing()]));shot(2,line([K.bram(),K.vesper()]));shot(3,line([K.osric(),K.guard()]));shot(4,line([K.kidPrince(),K.kidCook(),K.kidCook({crown:1})]));
+shot(5,S=>{const st=S('dark');[5,3,1].forEach((n,i)=>{const s=K.nameSword(n);s.g.position.set((i-1)*1.8,0,0);st.add(s.g)});st.path({from:[0,2.6,8],to:[0,2.6,7.9],look:[0,2.2,0],fov:50});return()=>{}});
+const set=(o,mood,over,f=[0,4,16],l=[0,4,-8],p)=>S=>{const st=S(mood,over);st.add(...[].concat(o()));const r=K.rowan();if(p)st.add(r);st.path({from:f,to:[f[0],f[1],f[2]-.2],look:l,fov:60});return()=>{}};
+shot(6,set(K.forge,'dark',K.FORGE,[0,5,13],[1,4,-6],1));shot(7,set(K.hall,'dark',K.HALL,[0,4,15],[0,6,-12],1));shot(8,set(()=>[K.arena('night'),K.ruins()],'day',K.ARENA('night'),[0,3,16],[0,5,-8],1));shot(9,S=>{const st=S('dark',K.FORGE);st.add(K.secret());const p=K.picture();p.position.set(0,6,-6.2);st.add(p);st.path({from:[0,4.5,9],to:[0,4.5,8.9],look:[0,5.4,-6],fov:55});return()=>{}});
+shot(10,set(()=>[K.arena('dusk',{deck:1}),K.tower()],'day',K.ARENA('dusk'),[2,5,20],[0,3,-8],1));shot(11,set(()=>[K.arena('snow'),K.pines()],'day',K.ARENA('snow'),[0,3,16],[0,5,-8],1));
+shot(12,S=>{const st=S('day');const a=K.axe().g,b=K.goldBag(),f=K.fish(),c=K.crownProp();a.position.set(-2.4,0,0);b.position.set(1,0,0);f.position.set(1.5,4.4,0);c.position.set(3,.5,1);st.add(a,b,f,c);st.path({from:[0,2.6,10],to:[0,2.6,9.9],look:[0,2.6,0],fov:52});return()=>{}});
+start({end:13});

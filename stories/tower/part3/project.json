@@ -1,0 +1,21 @@
+{
+ "title": "The Tower Is Upside Down, part 3",
+ "wpm": 175,
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "tail": 2.2,
+ "voices": {
+  "NIA": "W3C2vBPukr5b5jvoXhPK",
+  "PIM": "XjGYkUkzth8BPs29fmcV",
+  "VOICE": "jVMsZEw3hfmEAe9OUUtS",
+  "BEAST": "C6J5avpvCt5D3XfSKeaC"
+ },
+ "captionColors": {
+  "NIA": "FFFFFF",
+  "PIM": "FFD75A",
+  "VOICE": "7CF5C4",
+  "BEAST": "9BE07A"
+ },
+ "music": "dark"
+}

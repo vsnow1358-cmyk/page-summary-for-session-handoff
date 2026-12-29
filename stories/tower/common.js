@@ -1,0 +1,20 @@
+// The Tower Is Upside Down, part 2: Please Go Back
+import {T,V,start,clamp,lerp,ease,snap,rng,wob,group,box,cyl,mat,mesh,glow,ring} from './core.js';
+import * as K from './kit.js';import * as D from './dark.js';import {Fighter} from './fight.js';const {C,scene,nia,pim,frost,hook,anchor,kid,limp}=K;const PI=Math.PI;
+const SNOW={cols:[0xd8f0fa,0x9fd4e6],n:70,size:.3},UP={aM:[.35,-.75,.6],bM:[0,1,.05]},DOWN={aM:[.3,-1,-.05],bM:[.3,-.9,.25]},EMPTY={aM:[.12,-1,.05],aO:[.12,-1,.05]},WALK={run:.55,ln:.08,aM:[.12,-1,.05],bM:[.1,-.7,-.7],aO:[.12,-1,.1]},CARRY={aM:[.2,-.55,.9],bM:[.2,.8,.5]};
+const hide=p=>{p.g.visible=false;return p},far=()=>hide(pim()),FB=[[0,'stand',{x:60}]];
+const spot=(from,to,look,lookTo,o={})=>[0,'spot',{from,to,look,lookTo:lookTo??look,...o}];
+const moon=(S,o)=>S(...C.film('moon',o)),fire=S=>S(...C.film('fire')),rain=S=>S(...C.film('rain'));
+const sea=(S,o)=>{const st=moon(S);K.sea(st,o);return st};
+const lampFor=(st,p,q=1,i=26)=>{const l=K.lampHand();l.scale.setScalar(1/.62);const w=group(l);p.hand[q].add(w);const pt=st.light(0xffa050,i,0,0,0,18);return{l,pt,tick(t,k=1){w.rotation.x=-p.arm[q].rotation.x;const v=K.handPos(p,q,-.5);pt.position.copy(v).add(V(0,0,.4));pt.intensity=i*k*(.9+.1*Math.sin(t*17)*Math.sin(t*11))}}};
+const B=(st,...p)=>p.forEach(([h,o])=>st.add(K.breath(h,o)));
+const doorRoom=(st,o={})=>{C.fill(st,'moon');st.add(C.water(st,{col:0x2a3440,wet:.5,flow:0,w:80,d:80}));const D=K.door(st,{at:[0,0,-14],ice:0,back:0,n:o.n??'1',col:'#ffe6b0',gl:0xffe0a8,...o.door});st.add(D);const W=mat(0x1a222c,{r:.9});st.add(box(60,40,1,W,-36.2,20,-14.6,0),box(60,40,1,W,36.2,20,-14.6,0),box(20,20,1,W,0,29.5,-14.6,0));const pl=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshBasicMaterial({color:new T.Color(...(o.sky??[1.7,1.35,.85])),toneMapped:false,fog:false}));pl.position.set(0,14,-24);st.add(pl);const g=glow(o.gl??0xffd890,34,0,8,-13,.6);st.add(g);return{D,g,pl}};
+const inDark=(S,o)=>{const st=moon(S,{fog:[0x020405,12,40],bg:0x010202});C.fill(st,'moon',0xffd8b0);const m=mat(0x2a1e16,{r:.98});const f=mesh(new T.PlaneGeometry(60,60),m);f.rotation.x=-PI/2;st.add(f);return st};
+const FIELD={door:{at:[9,0,-34],ry:-.2},shipAt:[-15,1.4,-36],fires:[[-9,-10],[12,-13]]};
+const watch=(st,x=-13,z=-4)=>{const p=pim();st.add(p);const l=lampFor(st,p,1,20);return t=>{kid(p,t,x,z,1.0,{arms:.5});p.face('worried');l.tick(t)}};
+const {dark,pool,shade,quill,nibLight,book,locks}=D;const {keeper,beast,ringer,granny}=K;
+const lib=(S,o={})=>{const st=o.cold?moon(S,{fog:[0x060c12,16,60],bg:0x03060a}):fire(S);K.library(st,o);return st};
+const ride=(p,h,y=1.75)=>{const q=h.g.rotation.y,P=h.g.position;p.stand();p.at(P.x-Math.sin(q)*1.0,P.z-Math.cos(q)*1.0,q,P.y+y);for(const k of[-1,1]){p.leg[k].rotation.set(-1.25,0,k*.35);p.arm[k].rotation.set(-1.5,0,-k*.25)}p._b=null;p.bendFree()};
+const tarred=w=>{w.g.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.color.set(0x060c10);if(m.material.emissive){m.material.emissive.set(0x02241c);m.material.emissiveIntensity=.5}}});return{...w,glow:0x5ff0c0}};
+const PAGES={cols:[0xe6d2a4,0xd8b880,0xff8a3a],em:.45},EMBER={cols:[0xffa040,0xffd070,0x8a4a20],n:60,size:.3},HOLDUP={aO:[.15,.35,1],hd:[0,.05]};
+const watchLib=(st,x,z)=>{const p=pim();st.add(p);const l=lampFor(st,p,1,18);return t=>{kid(p,t,x,z,.9,{arms:.5});p.face('worried');l.tick(t)}};

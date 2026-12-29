@@ -1,0 +1,21 @@
+{
+ "title": "I Never Felt a Single Punch, part 3",
+ "wpm": 255,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "tail": 0.5,
+ "voices": {
+  "NARRATOR": "TX3LPaxmHKxFdv7VOQHJ",
+  "OLLIE": "bIHbv24MWmeRgasZH58o",
+  "PELL": "JBFqnCBsd6RMkjVDRZzb",
+  "DAD": "pqHfZKP75CvOlQylNhV4"
+ },
+ "captionColors": {
+  "NARRATOR": "FFFFFF",
+  "OLLIE": "6FD0FF",
+  "PELL": "FF8A5C",
+  "DAD": "FFD54A"
+ },
+ "music": "dark"
+}

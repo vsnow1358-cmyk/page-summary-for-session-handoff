@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# installed packages
+node_modules/
+# made by the tools; build them again
+render/
+check/
+bundle.js
+shots.json
+captions.ass
+*.log
+*.wav
+*.mp4
+__pycache__/

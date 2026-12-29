@@ -1,0 +1,27 @@
+// Example 'harbor': the model for place, camera and fight look.
+// Storm harbour first, then the clouds open and the fight moves on under the moon.
+import {start,ease,V,mat,box,planks,metal} from './core.js';
+import {Person} from './people.js';
+import {fightShot,blade} from './fight.js';
+import * as E from './env.js';
+const mira=()=>new Person({top:0xe9dfca,fit:'jacket',c2:0x2a5a66,sleeve:0xe9dfca,legs:0x35505e,shoes:0x3a2418,hair:'swept',hairColor:0x8a3416});
+const holt=()=>new Person({top:0x3c5a8c,fit:'jacket',c2:0xd8dce8,sleeve:0x3c5a8c,legs:0x2a3248,shoes:0x0e1016,hair:'long',hairColor:0xc2c8d4,beard:0xc2c8d4,skin:0xd2a184});
+const RED={col:0xc8322a,len:3.6};
+const set=(S,k,fa,fb,o={})=>{const st=S(...E.air(k,o.mood)),pl=E.PLACE.harbor(st,{air:k,...o}),a=mira(),b=holt();return{st,pl,a,b,wa:blade({glow:0xffd9a0}),wb:blade({col:0xc8d0e8,guard:0x6a7a9a,glow:0xb9b4ff}),scarfA:RED,update:t=>{a.face(fa(t));b.face(fb(t))}}};
+// 1. home view: whole bodies, lighthouse behind, eight exchanges, no cut
+const A1=[[0,'guard',{x:-6.4}],[.55,'low',{x:-6.6}],[.8,'run',{x:-5}],[1.05,'windHigh',{x:-2.6}],[1.25,'cutDown',{x:-1.6}],[1.5,'windLow',{x:-1.5}],[1.72,'cutUp',{x:-1.1}],[1.95,'guard',{x:-1.4}],[2.15,'blockSide',{x:-1.7}],[2.4,'tuck',{x:.4,z:1.5,y:4.6,pitch:6.283}],[2.72,'land',{x:3.4,z:.6}],[2.95,'windSide',{x:3.6,z:0}],[3.2,'cutSide',{x:3}],[3.5,'guard',{x:3.1}],[3.7,'blockHigh',{x:3.4}],[4.0,'windStab',{x:3.5}],[4.25,'stab',{x:2.7}],[4.6,'follow',{x:2.6}]];
+const B1=[[0,'stand',{x:2.8}],[.7,'guard',{x:2.8}],[1.25,'blockHigh',{x:2.6}],[1.5,'guard',{x:2.7}],[1.72,'blockSide',{x:2.9}],[1.95,'windSide',{x:2.8}],[2.15,'cutSide',{x:2.3}],[2.5,'sweep',{x:1.4}],[2.8,'guard',{x:-.6}],[3.2,'blockSide',{x:-1.2}],[3.5,'windHigh',{x:-1.1}],[3.7,'cutDown',{x:-.7}],[4.0,'guard',{x:-1.1}],[4.25,'blockSide',{x:-1.5}],[4.6,'guard',{x:-1.6}]];
+fightShot(0,S=>({...set(S,'storm',()=>'determined',()=>'angry'),xa:-6.4,xb:2.8,A:A1,B:B1,cams:[[0,'home',{yaw:-.12,orbit:.3,max:10.5}]]}),{hits:[{t:1.25},{t:1.72},{t:2.15,by:'b'},{t:3.2},{t:3.7,by:'b'},{t:4.25,pow:1.3}],fx:[[.66,'push','a',{cols:[0x8fb0d0,0xbcd4ec]}],[2.72,'slam','a',{cols:[0x8fb0d0,0xbcd4ec],pow:.8}]]});
+// 2. locked blades, close, the faces
+fightShot(4.6,S=>({...set(S,'storm',()=>'yell',()=>'angry',{lx:3}),xa:-2.2,xb:2.2,A:[[0,'windSide',{x:-2.6}],[.18,'cutSide',{x:-2.1}],[1.1,'cutSide',{x:-1.8}]],B:[[0,'guard',{x:2}],[.18,'blockSide',{x:2.1}],[1.1,'blockSide',{x:2.4}]],cams:[[0,'mid',{yaw:-.1,orbit:.16,dist:11.4,h:3.2,roll:-.04}]]}),{hits:[{t:.18,pow:1.4}]});
+// 3. he throws her through the crates
+fightShot(5.7,S=>{const s=set(S,'storm',t=>t>.35?'scream':'yell',()=>'yell',{lx:-14}),sm=E.smash({parts:E.crates(-8.2,-.6),t0:.98,from:[-5.4,2.6,.3],pow:1.15});s.st.add(sm);s.st.kick(.98,.25);return{...s,xa:-1.4,xb:2.2,A:[[0,'cutDown',{x:-1.4}],[.42,'blockSide',{x:-1.5}],[.62,'knock',{x:-3.2,y:2.4,e:'out'}],[.98,'knock',{x:-6.4,y:1.6}],[1.3,'down',{x:-8.4}],[1.5,'down',{x:-8.6}],[1.95,'kneel',{x:-8.8}],[2.2,'kneel',{x:-8.8}]],B:[[0,'blockHigh',{x:1.8}],[.2,'windSide',{x:1.6}],[.42,'cutSide',{x:.9}],[.8,'follow',{x:.8}],[1.5,'stand',{x:.7}],[2.2,'stand',{x:.6}]],cams:[[0,'spot',{from:[-.6,1.8,15],to:[-1,1.8,14.8],look:[-.4,4.4,0],lookTo:[-.8,4.4,0]}],[.46,'spot',{from:[-2.6,1.8,16],to:[-8,1.7,15.4],look:[-2.6,4.2,0],lookTo:[-8.4,3.7,0],blend:.2}],[1.12,'spot',{from:[-8,1.7,15.4],to:[-9.2,1.6,13.6],look:[-8.4,3.7,0],lookTo:[-9,3.7,0],blend:.2}]]}},{hits:[{t:.42,by:'b',pow:1.5}],sfx:[['crash',.98],['boom',.98]]});
+// 4. low hero angle: he lifts the sword; the rain stops
+fightShot(7.9,S=>({...set(S,'moon',()=>'shock',()=>'determined',{lx:-3.6,sky:{moon:[.14,.48,1.2]},ridges:{seed:8}}),handB:-1,xa:-7,xb:.4,A:[[0,'kneel',{x:-9}],[2,'kneel']],B:[[0,'stand',{x:.4}],[.35,'stand'],[.95,'stand',{aM:[.35,1,.15],bM:[.1,1,.1],aO:[.5,-.9,.1]}],[1.6,'stand',{aM:[.35,1,.15],bM:[.1,1,.1],aO:[.5,-.9,.1]}]],cams:[[0,'spot',{from:[-3.4,.9,7.2],to:[-2.7,1.1,6.2],look:[.2,4.4,0],lookTo:[.2,5.6,0],roll:.07,fov:46}]]}),{sfx:[['riser',1.4]]});
+// 5. home view again, moon behind: air clash, he drives her back, she slides, answers
+const A5=[[0,'low',{x:-6}],[.25,'run',{x:-4.4}],[.5,'jump',{x:-2.4,y:3}],[.75,'airCut',{x:-1.7,y:4.6}],[1.05,'land',{x:-2.6}],[1.3,'blockHigh',{x:-2.6}],[1.55,'guard',{x:-2.9}],[1.75,'blockSide',{x:-3.3}],[2.0,'duck',{x:-3}],[2.25,'spinCut',{x:-2.2,turn:6.283}],[2.6,'windHigh',{x:-2.3,turn:6.283}],[2.85,'cutDown',{x:-1.7,turn:6.283}],[3.4,'cutDown',{x:-1.6,turn:6.283}]];
+const B5=[[0,'windHigh',{x:3}],[.45,'jump',{x:2.7,y:2.8}],[.75,'airCut',{x:2.1,y:4.6}],[1.0,'land',{x:1.8}],[1.15,'windHigh',{x:1.6}],[1.3,'cutDown',{x:1.2}],[1.52,'windSide',{x:1}],[1.75,'cutSide',{x:.5}],[2.0,'sweep',{x:.9}],[2.25,'blockSide',{x:1.6}],[2.6,'guard',{x:2}],[2.85,'blockHigh',{x:2.1}],[3.4,'blockHigh',{x:2.3}]];
+fightShot(9.5,S=>({...set(S,'moon',()=>'yell',()=>'yell',{lx:-9,sky:{moon:[.02,.42,1.1]},ridges:{seed:8}}),xa:-6,xb:3,A:A5,B:B5,cams:[[0,'home',{yaw:.14,orbit:-.28,max:10}]]}),{hits:[{t:.75,pow:1.4},{t:1.3,by:'b'},{t:1.75,by:'b'},{t:2.25},{t:2.85,pow:1.6}],fx:[[1.05,'slam','a',{cols:[0x8fb0d0,0xbcd4ec]}]]});
+// 6. tiny people, huge place
+fightShot(12.9,S=>({...set(S,'moon',()=>'determined',()=>'determined',{lx:-6,sky:{moon:[.2,.5,1.2]},ridges:{seed:8,h:1.1}}),xa:-4.5,xb:4.5,A:[[0,'crouchWide',{x:-4.6}],[1.8,'crouchWide',{x:-4.4}]],B:[[0,'guard',{x:4.6}],[1.8,'guard',{x:4.4}]],cams:[[0,'vista',{from:[2,1.6,44],to:[-3,2.6,40],ly:10.5}]]}));
+start({end:14.7});

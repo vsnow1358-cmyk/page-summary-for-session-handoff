@@ -1,0 +1,21 @@
+{
+ "title": "The Tower Is Upside Down, part 2",
+ "wpm": 175,
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "tail": 2.2,
+ "voices": {
+  "NIA": "W3C2vBPukr5b5jvoXhPK",
+  "PIM": "XjGYkUkzth8BPs29fmcV",
+  "KEEPER": "LvmvHEBEmMJBJw9UuhwO",
+  "VOICE": "jVMsZEw3hfmEAe9OUUtS"
+ },
+ "captionColors": {
+  "NIA": "FFFFFF",
+  "PIM": "FFD75A",
+  "KEEPER": "FFB070",
+  "VOICE": "7CF5C4"
+ },
+ "music": "dark"
+}
